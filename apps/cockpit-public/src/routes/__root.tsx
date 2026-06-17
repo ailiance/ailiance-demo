@@ -41,7 +41,7 @@ const JSON_LD = JSON.stringify({
       name: 'Ailiance',
       url: SITE_URL,
       description:
-        'Infrastructure LLM européenne souveraine : flotte de modèles spécialisés open-weights opérée depuis du matériel personnel en France.',
+        "Ailiance adapte des modèles d'IA ouverts au métier de ses clients : structuration et entraînement des données on-premise en France, de l'audit initial à la mise en production.",
       sameAs: ['https://github.com/ailiance', 'https://huggingface.co/Ailiance-fr'],
     },
     {
@@ -61,11 +61,11 @@ export const Route = createRootRoute({
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
       { name: 'theme-color', content: '#1c3fbb' },
-      { title: 'Ailiance — Flotte LLM souveraine' },
+      { title: "Ailiance — L'IA ouverte adaptée à votre métier" },
       {
         name: 'description',
         content:
-          "Flotte de LLM spécialisés open-weights, opérée depuis du matériel personnel en France. Frameworks de modèles, intégration, formation et audit de l'IA dans vos services sous Apache-2.0.",
+          "Ailiance adapte des modèles d'IA ouverts — génératifs ou non — à votre métier. Vos données sont structurées et entraînées on-premise, de l'audit initial à la mise en production. Modèles ouverts, données souveraines.",
       },
       { property: 'og:site_name', content: 'Ailiance' },
       { property: 'og:type', content: 'website' },
@@ -73,7 +73,7 @@ export const Route = createRootRoute({
       { property: 'og:image', content: `${SITE_URL}/og-default.png` },
       { property: 'og:image:width', content: '1200' },
       { property: 'og:image:height', content: '630' },
-      { property: 'og:image:alt', content: 'Ailiance — flotte LLM souveraine' },
+      { property: 'og:image:alt', content: "Ailiance — l'IA ouverte adaptée à votre métier" },
       { name: 'twitter:card', content: 'summary_large_image' },
       { name: 'twitter:image', content: `${SITE_URL}/og-default.png` },
     ],
