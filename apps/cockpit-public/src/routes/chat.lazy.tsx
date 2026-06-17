@@ -54,6 +54,15 @@ function PlaygroundPage() {
         <h1 className="display">
           Parlez à la <em>flotte</em>.
         </h1>
+        <p className="playground-availability" role="note">
+          <span className="icon" aria-hidden>
+            ⓘ
+          </span>
+          Cette page est une démonstration en ligne de la flotte. Le matériel ailiance — et le
+          routeur intelligent qu'il embarque — n'est pas disponible au public.{' '}
+          <a href="mailto:contact@ailiance.fr">Contactez-nous</a> pour une intégration sur vos
+          serveurs.
+        </p>
       </section>
 
       <section className="wrap" style={{ paddingBottom: 80 }}>

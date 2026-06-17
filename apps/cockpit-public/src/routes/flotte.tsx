@@ -8,7 +8,7 @@ export const Route = createFileRoute('/flotte')({
     seo({
       title: 'Ailiance — Flotte LLM souveraine servie depuis la France',
       description:
-        "Frameworks de modèles spécialisés, aide à l'implémentation, formation et création de schémas PCB — opérés depuis du matériel personnel en France, sous Apache-2.0.",
+        "Frameworks de modèles spécialisés, aide à l'implémentation, formation et audit de l'IA dans vos services — opérés depuis du matériel personnel en France, sous Apache-2.0.",
       path: '/flotte',
     }),
   loader: async () => {
@@ -41,9 +41,9 @@ const MISSIONS = [
   },
   {
     num: 'IV',
-    t: 'Schémas PCB',
-    d: 'Création de schémas électroniques et mises en page PCB sous KiCad, validés par notre chaîne LLM + validators sandboxés (DRC, ERC, ngspice). De la napkin sketch au gerber.',
-    tag: 'HARDWARE',
+    t: "Audit de l'IA dans vos services",
+    d: "Évaluation audit-grade des systèmes d'IA déjà en place dans vos produits : conformité EU AI Act, traçabilité des décisions, détection de biais et de régressions — avec rapport et plan de remédiation.",
+    tag: 'AUDIT',
   },
 ];
 
@@ -86,8 +86,8 @@ function HomePage() {
         </div>
         <div>
           <p className="hero-lede">
-            Frameworks de modèles spécialisés, aide à l'implémentation, formation et création de
-            schémas PCB — opérés depuis du matériel personnel en France, sous Apache-2.0.
+            Frameworks de modèles spécialisés, aide à l'implémentation, formation et audit de l'IA
+            dans vos services — opérés depuis du matériel personnel en France, sous Apache-2.0.
           </p>
           <div className="hero-meta">
             <div>

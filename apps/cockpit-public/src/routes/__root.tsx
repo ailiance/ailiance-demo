@@ -65,7 +65,7 @@ export const Route = createRootRoute({
       {
         name: 'description',
         content:
-          'Flotte de LLM spécialisés open-weights, opérée depuis du matériel personnel en France. Frameworks de modèles, intégration, formation et schémas PCB sous Apache-2.0.',
+          "Flotte de LLM spécialisés open-weights, opérée depuis du matériel personnel en France. Frameworks de modèles, intégration, formation et audit de l'IA dans vos services sous Apache-2.0.",
       },
       { property: 'og:site_name', content: 'Ailiance' },
       { property: 'og:type', content: 'website' },
