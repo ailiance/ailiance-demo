@@ -40,7 +40,39 @@ function defaultMaxTokensFor(modelId: string): number {
   return REASONING_ALIASES.has(modelId) ? REASONING_MAX_TOKENS : DEFAULT_MAX_TOKENS;
 }
 
-export function ChatPlayground({ modelId, modelDisplayName }: Props) {
+// Public chat is disabled: the hardware that serves the fleet is not open
+// to the public. Every mount point (/chat, /chat/$owner/$name, /models)
+// renders the demo-request notice instead of the interactive playground.
+// Flip to true to re-enable the playground everywhere at once. Exported so
+// routes can short-circuit their model-selection UI when the chat is off.
+export const CHAT_ENABLED = false;
+
+export function ChatPlayground(props: Props) {
+  return CHAT_ENABLED ? <ChatActive {...props} /> : <ChatUnavailable />;
+}
+
+// Shown everywhere the chat is mounted while CHAT_ENABLED is false.
+function ChatUnavailable() {
+  return (
+    <div className="chat-disabled" role="note">
+      <span className="chat-disabled-eyebrow">Démonstration sur demande</span>
+      <h3>Chat indisponible au public.</h3>
+      <p>
+        Le matériel ailiance qui sert ces modèles n'est pas accessible au public. Pour les essayer
+        en conditions réelles — ou les déployer sur votre infrastructure — demandez une
+        démonstration&nbsp;: nous vous ouvrons un accès dédié.
+      </p>
+      <a
+        className="btn accent"
+        href="mailto:contact@ailiance.fr?subject=Demande%20de%20d%C3%A9monstration%20de%20la%20flotte"
+      >
+        Demander une démonstration
+      </a>
+    </div>
+  );
+}
+
+function ChatActive({ modelId, modelDisplayName }: Props) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [inputText, setInputText] = useState('');
   const [params, setParams] = useState<ChatParams>({

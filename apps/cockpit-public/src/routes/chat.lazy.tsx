@@ -1,4 +1,4 @@
-import { ChatPlayground } from '@/components/ChatPlayground/ChatPlayground';
+import { CHAT_ENABLED, ChatPlayground } from '@/components/ChatPlayground/ChatPlayground';
 import { createLazyFileRoute } from '@tanstack/react-router';
 import { useState } from 'react';
 
@@ -54,15 +54,6 @@ function PlaygroundPage() {
         <h1 className="display">
           Parlez à la <em>flotte</em>.
         </h1>
-        <p className="playground-availability" role="note">
-          <span className="icon" aria-hidden>
-            ⓘ
-          </span>
-          Cette page est une démonstration en ligne de la flotte. Le matériel ailiance — et le
-          routeur intelligent qu'il embarque — n'est pas disponible au public.{' '}
-          <a href="mailto:contact@ailiance.fr">Contactez-nous</a> pour une intégration sur vos
-          serveurs.
-        </p>
       </section>
 
       <section className="wrap" style={{ paddingBottom: 80 }}>
@@ -132,7 +123,11 @@ function PlaygroundPage() {
 
           {/* CENTER — chat zone */}
           <div className="chat-center">
-            {active ? (
+            {!CHAT_ENABLED ? (
+              // Chat disabled site-wide: show the demo-request notice regardless
+              // of model availability (no model needs to be selected).
+              <ChatPlayground modelId="" modelDisplayName="" />
+            ) : active ? (
               <ChatPlayground modelId={active.id} modelDisplayName={active.displayName} />
             ) : (
               <div
