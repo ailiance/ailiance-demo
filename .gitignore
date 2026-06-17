@@ -37,3 +37,6 @@ packages/shared/src/api/types.ts
 
 # Brainstorm companion runtime
 .superpowers/
+
+# oh-my-claude session artefacts (not project files)
+.omc/
